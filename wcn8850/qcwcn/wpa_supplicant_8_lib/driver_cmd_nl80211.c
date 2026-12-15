@@ -7153,7 +7153,8 @@ int wpa_driver_nl80211_driver_cmd(void *priv, char *cmd, char *buf,
 		        return -1;
 		}
 
-		return WPA_DRIVER_OEM_STATUS_SUCCESS;
+		/* A zero return tells the supplicant to replace the reply with OK. */
+		return buf_len && buf[0] ? (int) strnlen(buf, buf_len) : -1;
 	} else if ((ret = check_for_twt_cmd(cmd)) != TWT_CMD_NOT_EXIST) {
 		enum qca_wlan_twt_operation twt_oper = ret;
 		u8 is_twt_feature_supported = 0;
